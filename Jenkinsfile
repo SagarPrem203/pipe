@@ -4,6 +4,7 @@ pipeline {
     environment {
         REGISTRY = "localhost:5000"
         IMAGE_NAME = "abh-app"
+        PYTHON = "C:\\Users\\sagar\\AppData\\Local\\Python\\bin\\python.exe"
     }
 
     stages {
@@ -15,7 +16,7 @@ pipeline {
 
         stage('2. Application Build & Test') {
             steps {
-                bat 'C:\\Users\\VVCE\\AppData\\Local\\Programs\\Python\\Python311\\python.exe app.py'
+                bat '"%PYTHON%" app.py'
             }
         }
 
@@ -28,7 +29,6 @@ pipeline {
         stage('4. Push Image to Registry') {
             steps {
                 bat "docker push ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER}"
-               
             }
         }
     }
@@ -37,3 +37,8 @@ pipeline {
         success {
             echo "Pipeline succeeded! Image ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER} is available locally and in the registry."
         }
+        failure {
+            echo "Pipeline failed. Check the console output for errors."
+        }
+    }
+}
